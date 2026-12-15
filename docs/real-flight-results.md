@@ -1,142 +1,27 @@
-# Physical Crazyflie experiments: results from recorded flights
+# Recorded flight results
 
-**Historical tests:** September 2024 to May 2025, MURO Lab, UC San Diego.  
-**Platform:** Crazyflie drones · ROS 2 · Crazyswarm2 · OptiTrack motion capture.  
-**Status:** Archive of experimental evidence, **not** a verified flight-ready controller.
+[Project overview](../README.md) · [Three-drone flight video](https://youtu.be/4xbHbPymu4Y)
 
-In my May 2025 final report, I documented my implementation of the
-multi-agent cyclic pursuit controller based on Ceccarelli *et al.* and
-my physical tests with two, three, and four Crazyflies. I **successfully
-demonstrated circular pursuit with two and three physical drones**.
-The four-drone test was **unsuccessful**: I observed an unexpected
-mid-flight flip and substantial deviations from the simulated trajectories.
-I was unable to isolate the root cause. These success/failure labels
-reflect my experiment report and original recording labels, not conclusions
-inferred solely from the plotted paths.
+The trial outcomes come from Isaac Lin’s May 2025 MURO Lab report. The plots trace the recorded ROS 2 poses in chronological order, simplified for readability. Each circle marks a starting position and each cross an endpoint.
 
-These flights occurred **before** the cloud-based ROS 2 simulation
-and 100-seed numerical evaluation. They demonstrate real hardware integration
-but must not be confused with a guarantee of collision avoidance or with
-the results of the newer idealized experiments.
+## Two Crazyflies
 
-## Recorded trajectories
+Both drones entered repeated circular motion. The smallest estimated 3-D separation in the recording was 0.164 m, below the 0.5 m guideline used for these tests.
 
-The plots below are **simplified SVG redrawings from the ROS 2
-pose recordings**, not copies of the original MATLAB JPEGs. They retain the
-chronological pose paths, with line simplification for readability; **use the
-quantitative values and original bags for distances, not the illustrations**.
-Each ○ denotes a recorded start and × a recorded endpoint.
+![Recorded paths of two Crazyflies during circular pursuit](figures/real-two-crazyflies.svg)
 
-### Two Crazyflies — successful trial
+## Three Crazyflies
 
-![Two physical Crazyflies: measured planar trajectories](figures/real-two-crazyflies.svg)
+All three drones orbited a common region. The recording contains three pose streams over a shared interval of 104.84 seconds.
 
-The flight exhibited repeated orbital motion after the initial approach.
-The available bag includes **two pose topics and two command topics**.
-This is a successful circular-pursuit demonstration, but the minimum estimated 
-separation in the recording was only **0.164 m**, below the 0.5 m practical guideline.
+![Recorded paths of three Crazyflies during circular pursuit](figures/real-three-crazyflies.svg)
 
-### Three Crazyflies — successful trial
+## Four Crazyflies
 
-![Three physical Crazyflies: measured planar trajectories](figures/real-three-crazyflies.svg)
+One drone flipped mid-flight and disrupted the formation. The trial was unsuccessful. The available evidence did not establish the cause of the flip.
 
-The recorded paths show repeated motion around a common region, but the 
-experimental equilibrium radius appeared to
-differ from the simulation. 
+![Recorded paths during the unsuccessful four-drone trial](figures/real-four-crazyflies.svg)
 
-### Four Crazyflies — unsuccessful trial
+## Recording notes
 
-![Four physical Crazyflies: measured planar trajectories](figures/real-four-crazyflies.svg)
-
-The four-drone paths are irregular. One of the drones
-flipped during the trial, which affected the rest of the formation. Possible
-contributors discussed in the report include flight-controller/firmware
-problems and packet loss as swarm size increased. **These are hypotheses,
-not confirmed root causes.** 
-
-## Measurements from the recorded ROS 2 bags
-
-| Flight recording | Common pose-recording interval | Pose topics | Command topics | Estimated minimum 3-D separation over full recording | Estimated minimum while all drones had z > 0.35 m |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Two-drone success | 88.06 s | 2 | 2 | **0.164 m** | **0.164 m** |
-| Three-drone success | 104.84 s | 3 | 0 | **0.489 m** | **0.586 m** |
-| Four-drone failure | 106.45 s | 4 | 0 | **0.105 m** | **0.108 m** |
-
-These values were computed from the supplied ROS 2 SQLite `.db3` bags.
-For every recorded pose topic, positions were linearly interpolated to a
-**common 20 Hz timestamp grid**. Euclidean pairwise separation was
-computed using all three positional coordinates `x, y, z`. The reported
-minimum is the smallest value across all pairs over that interval.
-
-The second minimum restricts samples to times when **every participating
-robot had recorded `pose.position.z > 0.35 m`**. This threshold is an
-analysis convention, not a confirmed takeoff/landing classification. Full
-recordings may include initialization, takeoff, landing, or tracking artifacts.
-Interpolation and timestamp alignment also introduce uncertainty.
-
-In my original report, I used **0.5 m** as a practical minimum-separation
-guideline, not as a universal collision threshold.
-The low estimated separation in the otherwise successful two-drone test
-shows why successful orbiting and safe clearance are **different claims**.
-These values **do not establish that any physical collision occurred**.
-
-A compact machine-readable copy of the table is available at
-[real-flight-summary.csv](real-flight-summary.csv).
-
-## Experimental architecture and contributions
-
-I built the ROS 2 cyclic pursuit package so that each Crazyflie could
-run its controller as a separate node, using Crazyswarm2, Crazyradio
-communication, and OptiTrack pose measurements. My work included
-implementing the missing inter-agent interaction term, developing and
-testing the Python simulation, writing MATLAB scripts for trajectory and
-distance analysis, tuning the gains for our test area, and conducting
-the physical flight experiments.
-
-I built on **Sudhanshu Shankar's** earlier beacon-controller script
-and basic simulator. **Scott Addams and Arnau Marzabal** helped with
-the Crazyflie hardware and OptiTrack setup. This was a collaborative
-MURO Lab project, and I want to credit that support while making my own
-technical contributions clear.
-
-The report describes the following experiment-specific limitations:
-
-- **Initial heading and tracking:** Single-marker OptiTrack tracking
-  required a prescribed initial drone orientation and minimal movement
-  during initialization. Incorrect alignment could cause position or
-  orientation inconsistencies.
-- **Scaling the system:** Unexpected flips and increasingly irregular
-  flight were observed when testing larger formations.
-- **Simulation-to-hardware discrepancy:** The radius seen in the
-  three-drone physical test differed from the simulated value. The
-  four-drone experiment deviated more strongly.
-
-## Relation to the newer simulation study
-
-The [simulation validation report](simulation-validation-results.md)
-documents ROS 2 closed-loop virtual-plant tests and 100 deterministic
-initial-condition trials. Those tests found finite-time convergence behavior
-but also cases where pairwise distance fell below the configured
-simulation threshold of 1 m.
-
-Those simulations use **planar point-unicycle dynamics** with idealized
-actuation; the physical flights used quadrotors, actual communication,
-firmware, and motion capture. Parameters, initial conditions, and robot
-counts also differ. It is **not appropriate to compare simulated and
-experimental distances as matched trials**.
-
-## Provenance and publication choices
-
-I prepared this documentation from **my May 2025 final project report**,
-my original MATLAB trajectory plots, and the ROS 2 flight recordings I
-collected: `2_crazyflie_success.db3`,
-`3_crazyflie_success.db3`, and `4_crazyflie_fail.db3`.
-
-**Limitations:** The experiments do not demonstrate stable four- or
-five-drone operation, guaranteed collision avoidance, global theoretical
-convergence, or that the historical flight controller is currently
-ready for safe physical deployment.
-
-**Further reference:** Ceccarelli, Di Marco, Garulli, and Giannitrapani,
-“Collective circular motion of multi-vehicle systems,” *Automatica*
-44(12), 3109–3114 (2008), doi:10.1016/j.automatica.2008.04.009.
+The [flight summary (CSV)](real-flight-summary.csv) lists the common recording interval, topic counts, and estimated minimum separations for each trial. The estimates use 3-D poses interpolated to a shared 20 Hz timeline. The final column includes only samples where every drone’s recorded height exceeded 0.35 m. The planar plots show the flight paths; use the CSV for the distance measurements.
