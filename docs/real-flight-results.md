@@ -14,14 +14,14 @@ I was unable to isolate the root cause. These success/failure labels
 reflect my experiment report and original recording labels, not conclusions
 inferred solely from the plotted paths.
 
-These flights occurred **before** the 2026 cloud-based ROS 2 simulation
+These flights occurred **before** the cloud-based ROS 2 simulation
 and 100-seed numerical evaluation. They demonstrate real hardware integration
 but must not be confused with a guarantee of collision avoidance or with
 the results of the newer idealized experiments.
 
 ## Recorded trajectories
 
-The plots below are **simplified SVG redrawings from the supplied ROS 2
+The plots below are **simplified SVG redrawings from the ROS 2
 pose recordings**, not copies of the original MATLAB JPEGs. They retain the
 chronological pose paths, with line simplification for readability; **use the
 quantitative values and original bags for distances, not the illustrations**.
@@ -33,31 +33,26 @@ Each ○ denotes a recorded start and × a recorded endpoint.
 
 The flight exhibited repeated orbital motion after the initial approach.
 The available bag includes **two pose topics and two command topics**.
-This is a successful circular-pursuit demonstration as documented by the
-original team, but the minimum estimated separation in the recording was
-only **0.164 m**, below the project's 0.5 m practical guideline.
+This is a successful circular-pursuit demonstration, but the minimum estimated 
+separation in the recording was only **0.164 m**, below the 0.5 m practical guideline.
 
 ### Three Crazyflies — successful trial
 
 ![Three physical Crazyflies: measured planar trajectories](figures/real-three-crazyflies.svg)
 
-The recorded paths show repeated motion around a common region. The final
-report describes successful approximate circular pursuit in the three-agent
-flight, but notes that the experimental equilibrium radius appeared to
-differ from the simulation. The supplied bag contains **three pose
-topics**, but **no command topics**; the controller commands for this run
-cannot be reconstructed from these recordings alone.
+The recorded paths show repeated motion around a common region, but the 
+experimental equilibrium radius appeared to
+differ from the simulation. 
 
 ### Four Crazyflies — unsuccessful trial
 
 ![Four physical Crazyflies: measured planar trajectories](figures/real-four-crazyflies.svg)
 
-The four-drone paths are irregular. The final report describes a robot
-flipping during the trial, which affected the rest of the formation. Possible
+The four-drone paths are irregular. One of the drones
+flipped during the trial, which affected the rest of the formation. Possible
 contributors discussed in the report include flight-controller/firmware
 problems and packet loss as swarm size increased. **These are hypotheses,
-not confirmed root causes.** This bag contains **four pose topics**
-and no recorded controller command topics.
+not confirmed root causes.** 
 
 ## Measurements from the recorded ROS 2 bags
 
@@ -115,13 +110,10 @@ The report describes the following experiment-specific limitations:
 - **Simulation-to-hardware discrepancy:** The radius seen in the
   three-drone physical test differed from the simulated value. The
   four-drone experiment deviated more strongly.
-- **Incomplete command logging:** The provided three- and four-agent
-  bags contain poses, not the full commanded-input history. Root-cause
-  attribution based on the bag alone is not justified.
 
 ## Relation to the newer simulation study
 
-The [2026 simulation validation report](simulation-validation-results.md)
+The [simulation validation report](simulation-validation-results.md)
 documents ROS 2 closed-loop virtual-plant tests and 100 deterministic
 initial-condition trials. Those tests found finite-time convergence behavior
 but also cases where pairwise distance fell below the configured
@@ -139,12 +131,6 @@ I prepared this documentation from **my May 2025 final project report**,
 my original MATLAB trajectory plots, and the ROS 2 flight recordings I
 collected: `2_crazyflie_success.db3`,
 `3_crazyflie_success.db3`, and `4_crazyflie_fail.db3`.
-
-I have not published the raw `.db3` files or the unredacted PDF in this
-repository, pending privacy, attribution, and data-sharing review.
-The SVG plots on this page are simplified reconstructions from those
-recordings, **not the original data or MATLAB figures**. My final report
-remains the primary record of the experiment outcomes and observations.
 
 **Limitations:** The experiments do not demonstrate stable four- or
 five-drone operation, guaranteed collision avoidance, global theoretical
