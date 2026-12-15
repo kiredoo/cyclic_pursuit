@@ -23,7 +23,7 @@ The three colored lines trace the drones’ measured positions in the horizontal
 - [ROS 2 controller package](src/cyclic_pursuit/) — controller, launch file, parameters, landing helper, pose publisher, and original package tests.
 - [Cyclic pursuit notebook](isaac_ws/cyclic.ipynb) and [parameter tuning notebook](isaac_ws/tuning_params.ipynb) — the two notebooks from the original project.
 - [MATLAB flight-recording script](matlab/cyclic_pursuit_result_analysis.m) — includes the three original flight bags in the same folder. Some script sections reference [earlier recordings](https://github.com/kiredoo/cyclic_pursuit/tree/ros2_isaac/rosbag).
-- [Crazyswarm2 project files](crazyswarm2-overrides/) — files that differ from the historical upstream dependency. Their paths are relative to the Crazyswarm2 root. The [complete lab copy of Crazyswarm2](https://github.com/kiredoo/cyclic_pursuit/tree/ros2_isaac/src/crazyswarm2) includes the matching dependencies.
+- [Crazyswarm2 files](crazyswarm2-overrides/) customized for the lab’s flight setup. The [full lab copy](https://github.com/kiredoo/cyclic_pursuit/tree/ros2_isaac/src/crazyswarm2) is linked here.
 - [Original WSL2 and Crazyradio notes](wsl2-tutorial.md).
 
 The ROS 2 package is the historical experiment version and can command physical hardware when launched.
