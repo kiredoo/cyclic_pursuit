@@ -1,6 +1,6 @@
 # Crazyflie cyclic pursuit
 
-**Physical flight experiments · UC San Diego MURO Lab · September 2024–May 2025**
+**Independent research for academic credit at UC San Diego · MURO Lab · September 2024–May 2025**
 
 I implemented a decentralized cyclic-pursuit controller in ROS 2 and tested it on Crazyflie quadcopters using Crazyswarm2 and OptiTrack motion capture. Two and three drones sustained circular pursuit. In the four-drone trial, one drone flipped mid-flight and the formation broke down. The cause remains unknown.
 
