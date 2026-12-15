@@ -2,8 +2,6 @@
 
 [Project overview](../README.md) · [Three-drone flight video](https://youtu.be/4xbHbPymu4Y)
 
-The trial outcomes come from Isaac Lin’s May 2025 MURO Lab report. The plots trace the recorded ROS 2 poses in chronological order, simplified for readability. Each circle marks a starting position and each cross an endpoint.
-
 ## Two Crazyflies
 
 Both drones entered repeated circular motion. The smallest estimated 3-D separation in the recording was 0.164 m, below the 0.5 m guideline used for these tests.
