@@ -31,7 +31,7 @@ The notebook demonstrates agent trajectories, convergence and pairwise-distance 
 
 ## ROS 2 controller
 
-The [ROS 2 workspace instructions](ros2_ws/README.md) describe the source package, external Crazyswarm2 dependency, and build/launch entry points. This is **historical research code brought into one place for review**, not a verified ready-to-fly release. Inspect the configuration, parameter handling, landing logic, and hardware safety assumptions before executing on real drones.
+The [ROS 2 workspace instructions](ros2_ws/README.md) describe the source package, external Crazyswarm2 dependency, and build/launch entry points. Inspect the configuration, parameter handling, landing logic, and hardware safety assumptions before executing on real drones.
 
 ## Reproducible simulation results
 
@@ -47,8 +47,7 @@ existing control law and unchanged gains.
 | Smallest simulated separation | **0.0136 m** |
 
 The interaction term improves severe close-approach outcomes compared with
-removing it, but it **does not guarantee separation**. These are planar,
-hardware-free simulations, not a global stability proof or safe-flight claim.
+removing it, but it **does not guarantee separation**.
 
 Read the full [simulation validation and close-approach report](docs/simulation-validation-results.md)
 for methodology, ablation comparisons, plots and reproducible CI evidence.
@@ -79,9 +78,7 @@ four-drone failure.
 **[See the complete physical flight-test results, all three trajectory plots,
 and measurement methodology](docs/real-flight-results.md).**
 
-I have kept my unredacted final report and the raw rosbags out of the
-public repository pending a privacy and sharing review. The GitHub
-figures are simplified vector renderings derived from my recorded
+The GitHub figures are simplified vector renderings derived from my recorded
 flight trajectories.
 
 ## MATLAB analysis
