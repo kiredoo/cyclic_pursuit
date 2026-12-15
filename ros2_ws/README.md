@@ -28,7 +28,7 @@ These tests do not exercise ROS 2 subscriptions, launches, Crazyswarm2, actual m
 
 ## ROS 2 dependencies and build
 
-Follow [Crazyswarm2's documentation](https://github.com/IMRCLab/crazyswarm2) to install a compatible ROS 2 distribution and Crazyswarm2, including `crazyflie_py`. The exact version of the original upstream checkout remains unknown. Ensure the ROS 2 environment is sourced, then from `ros2_ws/`:
+Follow [Crazyswarm2's documentation](https://github.com/IMRCLab/crazyswarm2) to install a compatible ROS 2 distribution and Crazyswarm2, including `crazyflie_py`. Ensure the ROS 2 environment is sourced, then from `ros2_ws/`:
 
 ```bash
 colcon build --symlink-install --packages-select cyclic_pursuit
@@ -50,22 +50,6 @@ ros2 launch cyclic_pursuit launch.py
 Synthetic pose messages from `ros2 run cyclic_pursuit pose_vir` are useful only for isolated topic testing. They are **not real localization** and are not a safe basis for flight commands.
 
 The landing client remains `ros2 run cyclic_pursuit landing_client` and reads the installed `cyclic.yaml` instead of a machine-specific path.
-
-## Implementation review notes
-
-This review corrects parameter declaration mismatches, active-drone naming, quaternion yaw conversion and shared pose serialization, waiting for all measured poses, configured beacon gains, synthetic pose-message types, and the landing client's configuration path. ROS 2 Humble compilation, package discovery, synthetic ROS topic integration,
-and closed-loop kinematic simulations now pass in cloud CI. They do **not**
-establish Crazyswarm2 runtime compatibility or safe physical flight.
-
-Outstanding checks include:
-- Validate full Crazyswarm2 runtime and higher-fidelity simulation beyond the passing ROS 2 Humble build and hardware-free integration tests.
-- Verify the Crazyflie `cmd_vel_hover` message conventions and angular-velocity units/sign for the installed Crazyswarm2 revision.
-- Confirm that each `/<cf-name>/pose` is a valid, timely `PoseStamped` with a normalized quaternion and a common coordinate frame.
-- Implement an actual fail-safe stop or landing procedure for lost localization; the current controller withholds commands after stale poses but does not issue a physical stop.
-- Review the controller's experimental landing rate/altitude logic with hardware experts; the original logic is retained.
-- Fix remaining package license placeholders only after confirming the intended license and collaborator approval.
-
-The code is a research prototype, not a ready-to-fly release.
 
 
 ## Cloud-only ROS 2 integration test
@@ -284,8 +268,3 @@ radius-and-heading dwell), the 58% sub-1 m proximity rate, detailed visibility
 analysis, counterfactual experiments, reproducible run links and explicit
 limitations, see the
 [simulation validation and close-approach report](../docs/simulation-validation-results.md).
-
-**Research decision:** Keep the historical controller and all gains unchanged.
-Document the successful circular-formation behavior **and** the limitations;
-do not describe the algorithm as guaranteeing collision avoidance or as ready
-for physical flight.
