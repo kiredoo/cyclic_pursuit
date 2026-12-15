@@ -27,8 +27,6 @@ Research code for multi-agent cyclic pursuit with **Crazyflie 2.1** quadcopters.
 
 The notebook demonstrates agent trajectories, convergence and pairwise-distance plots, and an optional animation generator. An example GIF is in [`media/moving_centroid.gif`](media/moving_centroid.gif).
 
-**Note:** In the documentation branch's default five-agent example, the constraint checker reported an unmet first geometric constraint even though the numerical solver completed. Review parameter validity before treating any trajectory as a validated safe formation.
-
 ## ROS 2 controller
 
 The [ROS 2 workspace instructions](ros2_ws/README.md) describe the source package, external Crazyswarm2 dependency, and build/launch entry points. Inspect the configuration, parameter handling, landing logic, and hardware safety assumptions before executing on real drones.
@@ -87,7 +85,7 @@ flight trajectories.
 
 ## Hardware and WSL2
 
-See the [Crazyradio USB / WSL2 guide](docs/wsl2-tutorial.md). No internal Wi-Fi passwords or hardware credentials are included in this consolidated documentation.
+See the [Crazyradio USB / WSL2 guide](docs/wsl2-tutorial.md). 
 
 ## Maintenance and reproducibility
 
@@ -100,12 +98,6 @@ they do **not** certify flight safety.
 Generated simulation data is written under `artifacts/` and excluded from
 Git. CI uploads reports and plots as run artifacts. The original ROS 2
 controller code and historical experimental source remain in place.
-
-See [repository maintenance notes](docs/repository-maintenance.md) for the
-branch-archival plan, documentation layout and unresolved publishing decisions.
-The package version remains `0.0.0`; the **license is not yet selected**,
-so don't assume that the entire repository can be freely redistributed
-or incorporated into other projects.
 
 ## My contributions and collaborators
 
@@ -120,11 +112,6 @@ physical Crazyflie experiments.
 OptiTrack integration. I credit their contributions and Sudhanshu's earlier
 work while distinguishing them from my own controller, software-integration,
 and experimental work.
-
-I have preserved the research notebooks and ROS 2/MATLAB code from earlier
-repository branches. The controller remains an experimental research
-prototype, not a verified flight-ready release. Crazyswarm2 is an upstream
-dependency with its own licensing.
 
 ## Reference
 
